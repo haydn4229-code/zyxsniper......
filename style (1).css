@@ -1,0 +1,23 @@
+:root{--bg:#050805;--fg:#33ff66;--dim:#1c7a3a;--red:#ff4d4d;--panel:#0a110a;--line:#12301a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "JetBrains Mono",Consolas,monospace;min-height:100vh;
+background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+h1{margin:0 0 2px;font-size:26px;letter-spacing:4px;text-shadow:0 0 10px var(--fg)}
+.sub{color:var(--dim);margin-bottom:14px}
+.panel{border:1px solid var(--line);background:var(--panel);padding:12px;margin-bottom:12px}
+.panel h2{margin:0 0 8px;font-size:12px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+label.opt{display:inline-block;margin:0 14px 6px 0;cursor:pointer;user-select:none}
+input[type=checkbox],input[type=radio]{accent-color:var(--fg)}
+textarea,input[type=text],input[type=number]{background:#000;color:var(--fg);border:1px solid var(--line);padding:6px;font:inherit;width:100%}
+textarea{height:90px;resize:vertical}
+button{background:#000;color:var(--fg);border:1px solid var(--fg);padding:7px 16px;font:inherit;cursor:pointer;margin:0 6px 6px 0}
+button:hover{background:var(--fg);color:#000}
+button.stop{border-color:var(--red);color:var(--red)}button.stop:hover{background:var(--red);color:#000}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:240px}
+#term{height:380px;overflow:auto;background:#000;border:1px solid var(--line);padding:10px;white-space:pre-wrap;word-break:break-all}
+.ok{color:var(--fg);font-weight:bold;text-shadow:0 0 6px var(--fg)}.no{color:#2f5a3a}.err{color:var(--red)}.inf{color:#8affb0}
+#stats{color:var(--dim);margin:6px 0}
+.cur::after{content:"█";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+details summary{cursor:pointer;color:var(--dim);margin-bottom:8px}
+small{color:var(--dim)}

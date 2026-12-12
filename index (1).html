@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyx Gen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>ZYX GEN<span class="cur"></span></h1>
+<div class="sub">// discord vanity &amp; username availability scanner</div>
+
+<div class="panel"><h2>1 · target</h2>
+<label class="opt"><input type="radio" name="mode" value="invite" checked> discord.gg/ vanity</label>
+<label class="opt"><input type="radio" name="mode" value="username"> username</label>
+</div>
+
+<div class="panel"><h2>2 · name lists (select any)</h2>
+<label class="opt"><input type="checkbox" class="lst" value="l3"> 3-letter (all 17,576)</label>
+<label class="opt"><input type="checkbox" class="lst" value="l4" checked> 4-letter (all 456,976)</label>
+<label class="opt"><input type="checkbox" class="lst" value="l5"> 5-letter (all 11.8M)</label>
+<label class="opt"><input type="checkbox" class="lst" value="brands"> brands</label>
+<label class="opt"><input type="checkbox" class="lst" value="companies"> companies</label>
+<label class="opt"><input type="checkbox" class="lst" value="words"> uncommon words</label>
+<label class="opt"><input type="checkbox" class="lst" value="custom"> custom list</label><br>
+<label class="opt"><input type="checkbox" id="digits"> include digits in 3/4/5L</label>
+<label class="opt"><input type="checkbox" id="shuffle" checked> random order</label>
+<textarea id="customList" placeholder="custom names, one per line" style="display:none;margin-top:6px"></textarea>
+</div>
+
+<div class="panel"><h2>3 · control</h2>
+<button id="start">▶ START</button><button id="stop" class="stop">■ STOP</button><button id="clear">clear</button><button id="copyCand">copy candidates</button>
+<button id="cfg">⚙ settings</button>
+<div id="stats">idle</div>
+</div>
+
+<div class="panel" id="settings" style="display:none"><h2>settings</h2>
+<div class="row">
+<div><b>Webhook URL</b><br><input type="text" id="webhook" placeholder="https://discord.com/api/webhooks/..."><br><br>
+<b>Delay between checks (ms)</b><br><input type="number" id="delay" value="400" min="0" data-max="200"><br><br>
+<b>Concurrency</b><br><input type="number" id="conc" value="3" min="1" max="20"></div>
+<div><b>Proxies</b> <small>(one per line)</small><br>
+<textarea id="proxies" placeholder="https://my-relay.example/?u={url}"></textarea>
+<small>Browsers can’t speak raw HTTP/SOCKS proxies. Use HTTPS relay endpoints with a <code>{url}</code> placeholder (URL-encoded target is substituted). Rotates round-robin; bad ones are dropped.</small><br>
+<input type="text" id="proxyUrl" placeholder="URL to fetch a proxy list from" style="margin-top:6px">
+<button id="loadProxies" style="margin-top:6px">load from URL</button>
+<button id="saveCfg" style="margin-top:6px">save</button></div>
+</div></div>
+
+<div id="term"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
